@@ -1,97 +1,86 @@
 # Class Imbalance and Data Leakage in Music–Mental Health Classification
 
-**Undergraduate research project · CSE427: Machine Learning · BRAC University**
+**Undergraduate group project | CSE427: Machine Learning | BRAC University**
 
-**Authors:** Eshtiak Ahmad Badhon, Nahin Warida, and Samarpita Paul Deeptisree
+Authors: Eshtiak Ahmad Badhon, Nahin Warida, and Samarpita Paul Deeptisree
 
-## Research overview
+## Overview
 
-This study investigates how class imbalance and improper resampling affect the reliability of machine learning classifiers trained on self-reported music-listening and mental-health survey data. Rather than optimizing accuracy alone, the experiments examine whether models can recognize rare outcomes and how evaluation can become misleading when synthetic samples contaminate the train–test split.
+This project investigates how class imbalance and resampling affect machine learning performance when predicting the perceived effects of music on mental well-being.
 
-The target is the respondent's **perceived effect of music on mental well-being**, categorized as **Improve**, **No effect**, or **Worsen**. The task is not diagnosis, a causal analysis of music's effects, or a clinical recommendation system.
+The main objectives are to:
+- Investigate model performance on underrepresented classes.
+- Examine the effectiveness of SMOTE in handling class imbalance.
+- Understand how improper resampling can lead to misleading evaluation results.
 
-## Research questions
+## Dataset
 
-1. Can conventional classifiers identify rare negative outcomes when most survey respondents report positive effects?
-2. How does training-only SMOTE change the trade-off between overall accuracy and minority-class recognition?
-3. How misleading can evaluation become when oversampling is performed before the train–test split?
+- **Source:** [Music & Mental Health Survey Results](https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results)
+- **Samples:** 723 after preprocessing.
+- **Features:** Demographic information, music-listening habits, genre preferences, and listening frequencies.
+- **Target classes:** Improve, No effect, and Worsen.
+- **Class imbalance:** Approximately 74.5% of responses belonged to the Improve class, while only 17 (2.4%) belonged to the Worsen class.
 
-## Dataset and preprocessing
+Preprocessing involved handling missing values and outliers, feature selection, categorical encoding, and numerical standardization.
 
-- **Source:** [Music & Mental Health Survey Results (Kaggle)](https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results)
-- **Samples:** 723 survey responses after preprocessing, as reported in the original study.
-- **Predictors:** Age, music-listening behavior, favorite genres, and listening-frequency features, among other retained variables.
-- **Preprocessing:** Inspection of missing values and outliers, exclusion of unsuitable fields, categorical encoding, and numerical standardization.
-- **Target imbalance:** Approximately 74.5% of respondents were in the Improve class, while only 17 responses (approximately 2.4%) were in the Worsen class.
+## Methodology
 
-## Experimental design
+Four classifiers were evaluated:
 
-Four classifiers were benchmarked: Logistic Regression, Random Forest, Gradient Boosting, and XGBoost. The reported experiments used an 80:20 train–test split and compared three resampling protocols.
+- Logistic Regression
+- Random Forest
+- Gradient Boosting
+- XGBoost
 
-| Scenario | Resampling | Evaluation interpretation |
-| --- | --- | --- |
-| 1. Baseline | None | Performance under the natural class imbalance |
-| 2. Training-only SMOTE | Applied after splitting, to training data only | Intended leakage-aware estimate on the original test distribution |
-| 3. Pre-split SMOTE | Applied to the entire dataset before splitting | Intentionally invalid comparison illustrating a methodological pitfall |
+Three experimental scenarios were compared using an 80:20 train–test split:
 
-In the leakage-aware protocol, the test set should be held out before fitting preprocessing transformations or resampling.
+| Scenario | Description |
+|---|---|
+| Baseline | Training on the original imbalanced dataset |
+| Training-only SMOTE | Oversampling only the training data |
+| Pre-split SMOTE | Oversampling before splitting to demonstrate data leakage |
 
-Evaluation emphasizes **macro-F1**, **per-class recall**, and **confusion matrices**, alongside accuracy.
+Models were evaluated using accuracy, macro-F1, per-class recall, and confusion matrices.
 
-## Results
+## Experimental Results
 
-### 1. Original imbalanced dataset
+### Baseline vs. Training-only SMOTE
 
-| Model | Accuracy | Macro-F1 | Worsen recall |
-| --- | ---: | ---: | ---: |
-| Random Forest | **0.7448** | 0.3027 | 0.00 |
-| Gradient Boosting | 0.7379 | **0.3567** | 0.00 |
-| XGBoost | 0.7172 | 0.3357 | 0.00 |
-| Logistic Regression | 0.7103 | 0.3201 | 0.00 |
+| Model | Baseline Accuracy | Baseline Macro-F1 | SMOTE Accuracy | SMOTE Macro-F1 |
+|---|---:|---:|---:|---:|
+| Random Forest | **0.7448** | 0.3027 | 0.6897 | 0.3348 |
+| Gradient Boosting | 0.7379 | 0.3567 | **0.7172** | **0.5203** |
+| XGBoost | 0.7172 | 0.3357 | 0.7034 | 0.3590 |
+| Logistic Regression | 0.7103 | 0.3201 | 0.6759 | 0.4270 |
 
-Despite apparently reasonable accuracy, every classifier failed to correctly identify any Worsen cases. Random Forest's 74.48% accuracy equals the accuracy of always predicting Improve on the reported test set (108 of 145 samples).
+All baseline models achieved zero recall for the Worsen class. After applying training-only SMOTE, Gradient Boosting and Logistic Regression achieved 33% recall for this class.
 
-### 2. Training-only SMOTE
-
-| Model | Accuracy | Macro-F1 | Worsen recall |
-| --- | ---: | ---: | ---: |
-| Gradient Boosting | **0.7172** | **0.5203** | **0.33** |
-| Logistic Regression | 0.6759 | 0.4270 | 0.33 |
-| XGBoost | 0.7034 | 0.3590 | 0.00 |
-| Random Forest | 0.6897 | 0.3348 | 0.00 |
-
-Gradient Boosting achieved the highest reported macro-F1. Relative to its own baseline, macro-F1 increased by 16.36 percentage points (45.8% relative), while accuracy fell by 2.07 percentage points. It identified one of the three Worsen cases in the test set instead of none.
-
-### 3. Pre-split SMOTE — invalid generalization estimates
+### Pre-split SMOTE (Data Leakage Demonstration)
 
 | Model | Accuracy | Macro-F1 |
-| --- | ---: | ---: |
+|---|---:|---:|
 | Random Forest | 0.9099 | 0.9091 |
 | XGBoost | 0.8975 | 0.8968 |
 | Gradient Boosting | 0.8975 | 0.8964 |
 
-These apparently superior scores must **not** be interpreted as generalization performance. Resampling before splitting allows information from real and related synthetic samples to cross the split and changes the test-set class distribution. These results are retained solely as a methodological demonstration.
+These results are not valid estimates of generalization performance because oversampling before splitting can introduce data leakage and alter the test-set distribution.
 
-*All results above are reproduced from Tables I–III of the original project report; they have not been independently rerun as part of this documentation revision.*
+## Key Findings
 
-## Key research insights
+- Random Forest achieved 74.48% baseline accuracy but failed to identify any Worsen instances, showing that high accuracy can hide minority-class prediction failures.
+- Training-only SMOTE improved Gradient Boosting's macro-F1 from 0.3567 to 0.5203, despite a slight decrease in accuracy.
+- Pre-split SMOTE produced substantially inflated performance estimates, highlighting the importance of proper experimental design.
+- The limited number of genuine minority-class samples restricted reliable learning, even after oversampling.
 
-- **Accuracy can conceal systematic failure.** The majority class dominated the baseline results, and accuracy alone failed to expose the complete lack of recognition of negative outcomes.
-- **Resampling creates a metric trade-off.** Training-only SMOTE improved macro-F1 and rare-class recognition for Gradient Boosting, even though overall accuracy declined slightly.
-- **Validation design matters more than impressive scores.** Pre-split SMOTE produced macro-F1 values near 0.90, but contamination and the altered evaluation distribution make those scores unsuitable as evidence of model reliability.
-- **Data quality limits model performance.** Only 17 genuine negative-outcome samples were available. Synthetic oversampling cannot replace the diversity of new observations; subjective and potentially noisy labels further limit what can be inferred.
+## Limitations and Future Work
 
-## Limitations and future directions
+- Small, imbalanced dataset with subjective, self-reported labels.
+- Only three Worsen instances in the original test set, making minority-class recall uncertain.
+- Further evaluation using stratified cross-validation and alternative resampling methods might help assess model stability.
 
-- Small, self-reported, highly imbalanced survey dataset; only three genuine Worsen cases in the reported test split. Minority recall is therefore highly uncertain.
-- A single reported split does not establish performance stability. Repeat stratified cross-validation with all transformations and resampling confined to each training fold; report metric distributions and uncertainty.
-- Compare against a majority-class dummy baseline, class weighting, and categorical-aware oversampling such as SMOTENC where appropriate. Ordinary interpolation of one-hot or ordinal features can produce implausible synthetic values.
-- Investigate whether the results persist with additional independent participants and more informative inputs.
-- Associations and predictions from a cross-sectional survey cannot establish a causal effect of music on mental health. The results are exploratory and not suitable for clinical deployment.
+The study predicts perceived outcomes rather than establishing a causal relationship between music and mental health.
 
-## Repository organization
-
-The three notebooks correspond to the three experimental conditions. The recommended repository layout is:
+## Repository Structure
 
 ```text
 music-mental-health-class-imbalance/
@@ -111,19 +100,17 @@ music-mental-health-class-imbalance/
     └── final_report.pdf
 ```
 
-## Reproducing the study
+## Reproducing the Experiments
 
-1. Obtain the original dataset from the Kaggle source and save `mxmh_survey_results.csv` inside `data/`.
-2. Install dependencies using `pip install -r requirements.txt` once the environment requirements have been recorded.
-3. Open the notebooks in Jupyter or Google Colab, update the input path if necessary, and run the cells in order. Begin with the baseline, then the training-only SMOTE experiment.
-4. Run the pre-split SMOTE notebook only to examine the invalid evaluation protocol, not to select a final model.
+1. Download the dataset from Kaggle.
+2. Open the notebooks in Google Colab or Jupyter Notebook.
+3. Upload the dataset and update the file path if necessary.
+4. Run the notebook cells sequentially.
 
-The original notebooks should be checked for consistent random seeds, split indices, train-fitted preprocessing, model parameters, and dependency versions before claiming full reproducibility.
+The original experiments were conducted using Google Colab.
 
-## Project report and contributions
+## Report and Collaboration
 
-Original report: *Machine Learning Analysis of Music's Impact on Mental Health Trends* (CSE427 undergraduate group project, BRAC University).
+**Original report:** Machine Learning Analysis of Music's Impact on Mental Health Trends
 
-<!-- Before publication: link report/final_report.pdf once uploaded, and replace this comment with a truthful description of Samarpita's individual contributions, agreed with the coauthors. Confirm permission to publish the collaborative notebooks and report. -->
-
-**References:** See the original report for the literature review. For the methodological issue of pre-split resampling, see [imbalanced-learn: Common pitfalls and recommended practices](https://imbalanced-learn.org/stable/common_pitfalls.html).
+This project was conducted collaboratively by three team members, with shared contributions to problem formulation, literature review, methodology, implementation, experimental analysis, and report preparation.
