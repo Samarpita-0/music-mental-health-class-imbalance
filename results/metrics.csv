@@ -1,0 +1,12 @@
+Scenario,Model,Accuracy,Macro_F1,Worsen_Recall
+Baseline,Random Forest,0.7448,0.3027,0.00
+Baseline,Gradient Boosting,0.7379,0.3567,0.00
+Baseline,XGBoost,0.7172,0.3357,0.00
+Baseline,Logistic Regression,0.7103,0.3201,0.00
+Training-only SMOTE,Random Forest,0.6897,0.3348,0.00
+Training-only SMOTE,Gradient Boosting,0.7172,0.5203,0.33
+Training-only SMOTE,XGBoost,0.7034,0.3590,0.00
+Training-only SMOTE,Logistic Regression,0.6759,0.4270,0.33
+Pre-split SMOTE (Invalid),Random Forest,0.9099,0.9091,
+Pre-split SMOTE (Invalid),Gradient Boosting,0.8975,0.8964,
+Pre-split SMOTE (Invalid),XGBoost,0.8975,0.8968,
