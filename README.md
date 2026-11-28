@@ -99,7 +99,6 @@ The study predicts perceived outcomes rather than establishing a causal relation
 ```text
 music-mental-health-class-imbalance/
 ├── README.md
-├── requirements.txt
 ├── notebooks/
 │   ├── 01_baseline.ipynb
 │   ├── 02_smote_train_only.ipynb
@@ -109,6 +108,7 @@ music-mental-health-class-imbalance/
 ├── results/
 │   ├── figures/
 │   │   └── eda/
+│   │   └── model_comparison/
 │   └── metrics.csv
 └── report/
     └── final_report.pdf
@@ -125,6 +125,6 @@ The original experiments were conducted using Google Colab.
 
 ## Report and Collaboration
 
-**Original report:** Machine Learning Analysis of Music's Impact on Mental Health Trends
+**Original report:** [Machine Learning Analysis of Music's Impact on Mental Health Trends](report/final_report.pdf)
 
 This project was conducted collaboratively by three team members, with shared contributions to problem formulation, literature review, methodology, implementation, experimental analysis, and report preparation.
