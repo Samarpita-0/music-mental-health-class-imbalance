@@ -1,12 +1,13 @@
-Scenario,Model,Accuracy,Macro_F1,Worsen_Recall
-Baseline,Random Forest,0.7448,0.3027,0.00
-Baseline,Gradient Boosting,0.7379,0.3567,0.00
-Baseline,XGBoost,0.7172,0.3357,0.00
-Baseline,Logistic Regression,0.7103,0.3201,0.00
-Training-only SMOTE,Random Forest,0.6897,0.3348,0.00
-Training-only SMOTE,Gradient Boosting,0.7172,0.5203,0.33
-Training-only SMOTE,XGBoost,0.7034,0.3590,0.00
-Training-only SMOTE,Logistic Regression,0.6759,0.4270,0.33
-Pre-split SMOTE (Invalid),Random Forest,0.9099,0.9091,
-Pre-split SMOTE (Invalid),Gradient Boosting,0.8975,0.8964,
-Pre-split SMOTE (Invalid),XGBoost,0.8975,0.8968,
+Scenario,Model,Test_Size,Evaluation_Status,Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Weighted_F1,Improve_Precision,Improve_Recall,Improve_F1,Improve_Support,No_Effect_Precision,No_Effect_Recall,No_Effect_F1,No_Effect_Support,Worsen_Precision,Worsen_Recall,Worsen_F1,Worsen_Support
+Baseline,Random Forest,145,Original test distribution,0.7448,0.4161,0.3401,0.3027,0.6481,0.7483,0.9907,0.8526,108,0.5000,0.0294,0.0556,34,0.0000,0.0000,0.0000,3
+Baseline,Gradient Boosting,145,Original test distribution,0.7379,0.4204,0.3638,0.3567,0.6812,0.7612,0.9444,0.8430,108,0.5000,0.1471,0.2273,34,0.0000,0.0000,0.0000,3
+Baseline,XGBoost,145,Original test distribution,0.7172,0.3570,0.3479,0.3357,0.6632,0.7634,0.9259,0.8368,108,0.3077,0.1176,0.1702,34,0.0000,0.0000,0.0000,3
+Baseline,Logistic Regression,145,Original test distribution,0.7103,0.3340,0.3381,0.3201,0.6487,0.7519,0.9259,0.8299,108,0.2500,0.0882,0.1304,34,0.0000,0.0000,0.0000,3
+Training-only SMOTETomek,Random Forest,145,Original test distribution,0.6897,0.3439,0.3422,0.3348,0.6499,0.7540,0.8796,0.8120,108,0.2778,0.1471,0.1923,34,0.0000,0.0000,0.0000,3
+Training-only SMOTETomek,Gradient Boosting,145,Original test distribution,0.7172,0.7056,0.4693,0.5203,0.6804,0.7638,0.8981,0.8255,108,0.3529,0.1765,0.2353,34,1.0000,0.3333,0.5000,3
+Training-only SMOTETomek,XGBoost,145,Original test distribution,0.7034,0.3686,0.3618,0.3590,0.6723,0.7724,0.8796,0.8225,108,0.3333,0.2059,0.2545,34,0.0000,0.0000,0.0000,3
+Training-only SMOTETomek,Logistic Regression,145,Original test distribution,0.6759,0.4307,0.4710,0.4270,0.6693,0.7719,0.8148,0.7928,108,0.4091,0.2647,0.3214,34,0.1111,0.3333,0.1667,3
+Pre-split SMOTETomek (Invalid),Random Forest,322,Resampled test set; invalid generalization estimate,0.9099,0.9108,0.9097,0.9091,0.9094,0.8435,0.9065,0.8739,107,0.9072,0.8224,0.8627,107,0.9818,1.0000,0.9908,108
+Pre-split SMOTETomek (Invalid),Gradient Boosting,322,Resampled test set; invalid generalization estimate,0.8975,0.8992,0.8972,0.8964,0.8967,0.8205,0.8972,0.8571,107,0.9043,0.7944,0.8458,107,0.9730,1.0000,0.9863,108
+Pre-split SMOTETomek (Invalid),XGBoost,322,Resampled test set; invalid generalization estimate,0.8975,0.8982,0.8972,0.8968,0.8971,0.8261,0.8879,0.8559,107,0.8776,0.8037,0.8390,107,0.9908,1.0000,0.9954,108
+Pre-split SMOTETomek (Invalid),Logistic Regression,322,Resampled test set; invalid generalization estimate,0.8447,0.8498,0.8443,0.8406,0.8409,0.7661,0.8879,0.8225,107,0.8780,0.6729,0.7619,107,0.9052,0.9722,0.9375,108
