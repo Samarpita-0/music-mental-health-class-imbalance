@@ -37,8 +37,10 @@ Three experimental scenarios were compared using an 80:20 train–test split:
 | Scenario | Description |
 |---|---|
 | Baseline | Training on the original imbalanced dataset |
-| Training-only SMOTE | Oversampling only the training data |
-| Pre-split SMOTE | Oversampling before splitting to demonstrate data leakage |
+| Training-only SMOTEomek | Resampling only the training data |
+| Pre-split SMOTEomek | Resampling before splitting to demonstrate data leakage |
+
+SMOTETomek combines SMOTE-based minority-class oversampling with Tomek Links-based removal of ambiguous samples near class boundaries to address class imbalance.
 
 Models were evaluated using accuracy, macro-F1, per-class recall, and confusion matrices.
 
@@ -65,10 +67,22 @@ All baseline models achieved zero recall for the Worsen class. After applying tr
 
 These results are not valid estimates of generalization performance because oversampling before splitting can introduce data leakage and alter the test-set distribution.
 
+## Visual Comparison of Model Performance
+
+| Experimental Scenario | Test Accuracy | Macro Precision, Recall and F1 |
+|---|---|---|
+| Baseline | ![Baseline accuracy](results/figures/model_comparison/01_accuracy.png) | ![Baseline macro metrics](results/figures/model_comparison/01_pre_rec_f1.png) |
+| Training-only SMOTETomek | ![Training-only accuracy](results/figures/model_comparison/02_accuracy.png) | ![Training-only macro metrics](results/figures/model_comparison/02_pre_rec_f1.png) |
+| Pre-split SMOTETomek (Invalid) | ![Pre-split accuracy](results/figures/model_comparison/03_accuracy.png) | ![Pre-split macro metrics](results/figures/model_comparison/03_pre_rec_f1.png) |
+
+**Note:** The pre-split SMOTETomek results illustrate how data leakage and an altered test distribution can produce misleadingly high performance scores.
+
+[View complete experimental metrics](results/metrics.csv)
+
 ## Key Findings
 
 - Random Forest achieved 74.48% baseline accuracy but failed to identify any Worsen instances, showing that high accuracy can hide minority-class prediction failures.
-- Training-only SMOTE improved Gradient Boosting's macro-F1 from 0.3567 to 0.5203, despite a slight decrease in accuracy.
+- Training-only SMOTEomek improved Gradient Boosting's macro-F1 from 0.3567 to 0.5203, despite a slight decrease in accuracy.
 - Pre-split SMOTE produced substantially inflated performance estimates, highlighting the importance of proper experimental design.
 - The limited number of genuine minority-class samples restricted reliable learning, even after oversampling.
 
