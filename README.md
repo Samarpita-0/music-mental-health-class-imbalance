@@ -10,7 +10,7 @@ This project investigates how class imbalance and resampling affect machine lear
 
 The main objectives are to:
 - Investigate model performance on underrepresented classes.
-- Examine the effectiveness of SMOTE in handling class imbalance.
+- Examine the effectiveness of SMOTETomek in handling class imbalance.
 - Understand how improper resampling can lead to misleading evaluation results.
 
 ## Dataset
@@ -37,8 +37,8 @@ Three experimental scenarios were compared using an 80:20 train–test split:
 | Scenario | Description |
 |---|---|
 | Baseline | Training on the original imbalanced dataset |
-| Training-only SMOTEomek | Resampling only the training data |
-| Pre-split SMOTEomek | Resampling before splitting to demonstrate data leakage |
+| Training-only SMOTETomek | Resampling only the training data |
+| Pre-split SMOTETomek | Resampling before splitting to demonstrate data leakage |
 
 SMOTETomek combines SMOTE-based minority-class oversampling with Tomek Links-based removal of ambiguous samples near class boundaries to address class imbalance.
 
@@ -46,21 +46,22 @@ Models were evaluated using accuracy, macro-F1, per-class recall, and confusion 
 
 ## Experimental Results
 
-### Baseline vs. Training-only SMOTE
+### Baseline vs. Training-only SMOTETomek
 
-| Model | Baseline Accuracy | Baseline Macro-F1 | SMOTE Accuracy | SMOTE Macro-F1 |
+| Model | Baseline Accuracy | Baseline Macro-F1 | SMOTETomek Accuracy | SMOTETomek Macro-F1 |
 |---|---:|---:|---:|---:|
 | Random Forest | **0.7448** | 0.3027 | 0.6897 | 0.3348 |
 | Gradient Boosting | 0.7379 | 0.3567 | **0.7172** | **0.5203** |
 | XGBoost | 0.7172 | 0.3357 | 0.7034 | 0.3590 |
 | Logistic Regression | 0.7103 | 0.3201 | 0.6759 | 0.4270 |
 
-All baseline models achieved zero recall for the Worsen class. After applying training-only SMOTE, Gradient Boosting and Logistic Regression achieved 33% recall for this class.
+All baseline models achieved zero recall for the Worsen class. After applying training-only SMOTETomek, Gradient Boosting and Logistic Regression achieved 33% recall for this class.
 
-### Pre-split SMOTE (Data Leakage Demonstration)
+### Pre-split SMOTETomek (Data Leakage Demonstration)
 
 | Model | Accuracy | Macro-F1 |
 |---|---:|---:|
+| Logistic Regression | 0.8447 | 0.8406 |
 | Random Forest | 0.9099 | 0.9091 |
 | XGBoost | 0.8975 | 0.8968 |
 | Gradient Boosting | 0.8975 | 0.8964 |
@@ -82,8 +83,8 @@ These results are not valid estimates of generalization performance because over
 ## Key Findings
 
 - Random Forest achieved 74.48% baseline accuracy but failed to identify any Worsen instances, showing that high accuracy can hide minority-class prediction failures.
-- Training-only SMOTEomek improved Gradient Boosting's macro-F1 from 0.3567 to 0.5203, despite a slight decrease in accuracy.
-- Pre-split SMOTE produced substantially inflated performance estimates, highlighting the importance of proper experimental design.
+- Training-only SMOTETomek improved Gradient Boosting's macro-F1 from 0.3567 to 0.5203, despite a slight decrease in accuracy.
+- Pre-split SMOTETomek produced substantially inflated performance estimates, highlighting the importance of proper experimental design.
 - The limited number of genuine minority-class samples restricted reliable learning, even after oversampling.
 
 ## Limitations and Future Work
@@ -110,7 +111,7 @@ music-mental-health-class-imbalance/
 │   └── README.md
 ├── results/
 │   ├── figures/
-│   │   └── eda/
+│   │   ├── eda/
 │   │   └── model_comparison/
 │   └── metrics.csv
 └── report/
