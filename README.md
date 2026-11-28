@@ -90,6 +90,8 @@ These results are not valid estimates of generalization performance because over
 
 - Small, imbalanced dataset with subjective, self-reported labels.
 - Only three Worsen instances in the original test set, making minority-class recall uncertain.
+- Resampling was performed before cross-validation, potentially inflating validation scores.
+- Future experiments should apply resampling independently within each training fold.
 - Further evaluation using stratified cross-validation and alternative resampling methods might help assess model stability.
 
 The study predicts perceived outcomes rather than establishing a causal relationship between music and mental health.
@@ -99,6 +101,7 @@ The study predicts perceived outcomes rather than establishing a causal relation
 ```text
 music-mental-health-class-imbalance/
 ├── README.md
+├── requirements.txt
 ├── notebooks/
 │   ├── 01_baseline.ipynb
 │   ├── 02_smote_train_only.ipynb
@@ -116,12 +119,14 @@ music-mental-health-class-imbalance/
 
 ## Reproducing the Experiments
 
-1. Download the dataset from Kaggle.
-2. Open the notebooks in Google Colab or Jupyter Notebook.
-3. Upload the dataset and update the file path if necessary.
+1. Download the dataset from the original Kaggle source.
+2. Open the notebooks in Google Colab.
+3. Upload `mxmh_survey_results.csv` to the Colab session.
 4. Run the notebook cells sequentially.
 
-The original experiments were conducted using Google Colab.
+The original experiments were conducted in Google Colab, with the
+environment and dataset paths configured accordingly. The required
+Python libraries are listed in `requirements.txt`.
 
 ## Report and Collaboration
 
